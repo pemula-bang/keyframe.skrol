@@ -42,7 +42,7 @@ function ngeload() {
             const img = new Image();
             img.onload = img.onerror = () => {
                 load++;
-                loading.textContent = `Loading ${Math.round((load / jumlah_frame) * 100)}%`;
+                loading.textContent = `Sabar ${Math.round((load / jumlah_frame) * 100)}%`;
                 if (load === jumlah_frame) selesai();
             };
             img.src = jalur_frame(n);
