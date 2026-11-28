@@ -59,7 +59,7 @@ function skrol() {
         onUpdate: () => {
             render();
 
-            // Begitu scroll melewati frame 1, langsung putar audio sekali
+
             if (awal.frame >= 1 && !sudah_bunyi) {
                 suara.play();
                 sudah_bunyi = true;
@@ -77,16 +77,16 @@ function skrol() {
 
 
 ngeload().then(() => {
-    loading.remove();                 // Hapus layar loading
-    penutup.style.display = "flex";   // Munculkan layar tombol mulai
+    loading.remove();                
+    penutup.style.display = "flex";  
 
     tombol.addEventListener("click", () => {
-        // Buka kunci audio browser tanpa memutar suara dulu
+        
         if (Howler.ctx && Howler.ctx.state === "suspended") {
             Howler.ctx.resume();
         }
 
-        document.body.style.overflow = "auto"; // Buka kunci scroll halaman
+        document.body.style.overflow = "auto"; 
         penutup.remove();             // Hapus penutup
         window.addEventListener("resize", ubah_canvas);
         ubah_canvas();
